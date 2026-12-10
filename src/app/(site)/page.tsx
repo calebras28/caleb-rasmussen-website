@@ -67,15 +67,15 @@ export default async function HomePage() {
           </div>
 
           <Reveal className="relative mx-auto w-full max-w-xs md:max-w-none">
-            <div className="relative">
+            <div className="relative aspect-square">
               <div className="absolute -right-3 -top-3 h-full w-full border-brutal bg-accent" />
               <Image
                 src="/caleb-portrait.png"
                 alt={`${site.fullName} smiling outdoors in front of trees`}
-                width={1440}
-                height={1080}
+                fill
+                sizes="(min-width: 768px) 40vw, 320px"
                 priority
-                className="border-brutal relative aspect-[3/4] w-full object-cover object-[14%_center] shadow-brutal"
+                className="border-brutal object-cover object-left shadow-brutal"
               />
             </div>
           </Reveal>
