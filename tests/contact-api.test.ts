@@ -1,12 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
-// Mock the database and email modules so the route can be tested in isolation.
-const createMock = vi.fn().mockResolvedValue({ id: "msg_1" });
-vi.mock("@/lib/prisma", () => ({
-  prisma: { contactMessage: { create: (args: unknown) => createMock(args) } },
-}));
+// Mock email delivery so the route can be tested without external services.
+const sendMock = vi.fn().mockResolvedValue({ sent: true });
 vi.mock("@/lib/email", () => ({
-  sendContactNotification: vi.fn().mockResolvedValue({ sent: false }),
+  sendContactNotification: (args: unknown) => sendMock(args),
 }));
 
 import { POST } from "@/app/api/contact/route";
@@ -21,7 +18,7 @@ function makeRequest(body: unknown, ip: string) {
 
 describe("POST /api/contact", () => {
   beforeEach(() => {
-    createMock.mockClear();
+    sendMock.mockClear();
   });
 
   it("returns 400 for invalid input and does not touch the database", async () => {
@@ -31,10 +28,10 @@ describe("POST /api/contact", () => {
     expect(res.status).toBe(400);
     const json = await res.json();
     expect(json.fieldErrors).toBeTruthy();
-    expect(createMock).not.toHaveBeenCalled();
+    expect(sendMock).not.toHaveBeenCalled();
   });
 
-  it("persists a valid message and returns 201", async () => {
+  it("emails a valid message and returns 201", async () => {
     const res = await POST(
       makeRequest(
         {
@@ -47,7 +44,7 @@ describe("POST /api/contact", () => {
       ),
     );
     expect(res.status).toBe(201);
-    expect(createMock).toHaveBeenCalledTimes(1);
+    expect(sendMock).toHaveBeenCalledTimes(1);
   });
 
   it("rate limits repeated requests from the same IP", async () => {

@@ -30,7 +30,7 @@ A production-quality personal portfolio built as a real full-stack application, 
 
 ## Why I built this
 
-I wanted a portfolio that *demonstrates* full-stack ability rather than just claiming it. Every page is server-rendered from a real data layer, the contact form persists to a database through a validated API, and the content is managed through a protected admin dashboard with CRUD operations. The technical sophistication sits underneath a polished, personal experience.
+I wanted a portfolio that *demonstrates* full-stack ability rather than just claiming it. Every page is server-rendered from a real data layer, the contact form sends validated messages directly by email through Resend, and the content is managed through a protected admin dashboard with CRUD operations. The technical sophistication sits underneath a polished, personal experience.
 
 It also had to be practical: it works immediately after `git clone` (falling back to bundled placeholder content), and becomes fully dynamic the moment a database is connected.
 
@@ -43,7 +43,7 @@ It also had to be practical: it works immediately after `git clone` (falling bac
 - **Projects** — filterable grid with category chips and polished cards
 - **Project detail** — full case studies (`/projects/[slug]`) with problem, solution, architecture, challenges, and learnings
 - **Now** — "currently working on" feed with status and progress indicators
-- **Contact** — functional form with client + server validation, rate limiting, DB persistence, and optional email notifications
+- **Contact** — validated, rate-limited form that sends messages through Resend without writing them to PostgreSQL
 - **Admin dashboard** (`/admin`) — secure CRUD for projects, now items, mission stories, resume data, site settings, and contact messages
 - **Dark / light mode** — system-aware, persisted, accessible toggle
 - **SEO** — per-page metadata, Open Graph + Twitter cards, dynamic OG image, JSON-LD `Person` schema, sitemap, and robots
@@ -63,7 +63,7 @@ It also had to be practical: it works immediately after `git clone` (falling bac
 | Validation   | Zod (shared client/server)                             |
 | Forms        | React Hook Form                                        |
 | Animation    | Framer Motion                                          |
-| Email (opt.) | Resend (via REST, env-gated)                           |
+| Email        | Resend REST API for contact form delivery                |
 | Testing      | Vitest, React Testing Library                          |
 | Hosting      | Vercel + Neon (serverless Postgres)                    |
 
@@ -158,7 +158,7 @@ Models: `User`, `Project`, `Technology`, `ProjectTechnology` (join), `ProjectIma
 ## Backend / API
 
 - **Public reads** are performed in Server Components via the data-access layer (SSR/ISR).
-- **`POST /api/contact`** — Zod-validated, IP rate-limited (5 / 10 min), persists a `ContactMessage`, and fires an optional email notification. Returns structured field errors.
+- **`POST /api/contact`** — Zod-validated, IP rate-limited (5 / 10 min), and sends messages through Resend to `CONTACT_NOTIFICATION_EMAIL` (defaults to Caleb's inbox). No contact message is written to PostgreSQL. Returns structured field errors.
 - **`/api/auth/[...nextauth]`** — Auth.js handlers.
 - **Admin writes** — Server Actions in `src/lib/actions/*` for full CRUD, each calling `requireAdmin()`.
 
@@ -220,8 +220,8 @@ Sign in to the dashboard at `/login` using `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
 | `ADMIN_PASSWORD`             | yes      | Seeded admin password                                    |
 | `ADMIN_NAME`                 | no       | Seeded admin display name                                |
 | `NEXT_PUBLIC_SITE_URL`       | yes      | Public base URL (SEO, sitemap, OG)                       |
-| `RESEND_API_KEY`             | no       | Enables contact email notifications                      |
-| `CONTACT_NOTIFICATION_EMAIL` | no       | Destination for contact notifications                    |
+| `RESEND_API_KEY`             | yes     | Sends contact form messages through Resend                |
+| `CONTACT_NOTIFICATION_EMAIL` | no      | Contact inbox (defaults to calebrasmussen28@gmail.com)    |
 
 See [`.env.example`](.env.example).
 
@@ -245,7 +245,7 @@ Coverage includes:
 
 - **Validation** — every Zod schema (contact, login, project, now item)
 - **Components** — Button (link/button/external), Badge, StatusBadge, ProgressBar, TechnologyList
-- **API** — `POST /api/contact` happy path, validation errors, and rate limiting (Prisma mocked)
+- **API** — `POST /api/contact` happy path, validation errors, and rate limiting (email delivery mocked)
 
 ## Project structure
 

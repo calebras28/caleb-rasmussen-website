@@ -1,7 +1,6 @@
 /**
- * Optional email notifications via Resend's REST API. This is env-gated: if the
- * required variables aren't set, we simply skip sending (the message is still
- * persisted to the database). No extra dependency is required — we use fetch.
+ * Send contact form messages through Resend. Messages are delivered to the
+ * configured inbox and are not written to the Neon/PostgreSQL database.
  */
 
 interface ContactEmailPayload {
@@ -15,10 +14,12 @@ export async function sendContactNotification(
   payload: ContactEmailPayload,
 ): Promise<{ sent: boolean; error?: string }> {
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_NOTIFICATION_EMAIL;
+  const to =
+    process.env.CONTACT_NOTIFICATION_EMAIL?.trim() ||
+    "calebrasmussen28@gmail.com";
 
-  if (!apiKey || !to) {
-    return { sent: false };
+  if (!apiKey) {
+    return { sent: false, error: "RESEND_API_KEY is not configured." };
   }
 
   try {

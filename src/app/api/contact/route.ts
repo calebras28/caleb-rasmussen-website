@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { contactSchema } from "@/lib/validations";
-import { prisma } from "@/lib/prisma";
 import { getClientIp, rateLimit } from "@/lib/rate-limit";
 import { sendContactNotification } from "@/lib/email";
 
@@ -40,25 +39,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  try {
-    await prisma.contactMessage.create({
-      data: {
-        name,
-        email,
-        subject: subject || null,
-        message,
-      },
-    });
-  } catch (error) {
-    console.error("[contact] Failed to persist message:", error);
+  const result = await sendContactNotification({ name, email, subject, message });
+  if (!result.sent) {
+    console.error("[contact] Email delivery failed:", result.error);
     return NextResponse.json(
-      { error: "Something went wrong saving your message. Please try again." },
-      { status: 500 },
+      { error: "Unable to send your message right now. Please try again later." },
+      { status: 502 },
     );
   }
-
-  // Fire-and-forget email notification (won't fail the request).
-  void sendContactNotification({ name, email, subject, message });
 
   return NextResponse.json({ ok: true }, { status: 201 });
 }
