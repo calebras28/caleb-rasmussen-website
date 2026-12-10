@@ -70,12 +70,12 @@ export default async function HomePage() {
             <div className="relative">
               <div className="absolute -right-3 -top-3 h-full w-full border-brutal bg-accent" />
               <Image
-                src="/mission/stride-1.jpg"
-                alt={`${site.fullName} standing on a plank bridge in Pucallpa, Peru`}
-                width={768}
-                height={1024}
+                src="/caleb-portrait.png"
+                alt={`${site.fullName} smiling outdoors in front of trees`}
+                width={1440}
+                height={1080}
                 priority
-                className="border-brutal relative aspect-[3/4] w-full object-cover shadow-brutal"
+                className="border-brutal relative aspect-[3/4] w-full object-cover object-[14%_center] shadow-brutal"
               />
             </div>
           </Reveal>
@@ -198,3 +198,4 @@ export default async function HomePage() {
     </>
   );
 }
+
