@@ -13,16 +13,6 @@ export const nowItems: NowItem[] = [
     updatedAt: "2026-08-01",
   },
   {
-    title: "AI Internship Tracker",
-    description:
-      "Improving my internship tracker with AI-powered resume optimization tailored to specific internship postings.",
-    status: "IN_DEVELOPMENT",
-    progress: 70,
-    technologies: ["TypeScript", "React", "Supabase", "OpenAI API"],
-    goals: "Refine the AI resume optimization and polish the tracking workflow.",
-    updatedAt: "2026-07-20",
-  },
-  {
     title: "Data Engineering @ BYU OIT",
     description:
       "Developing and optimizing ETL pipelines across the university's core systems to deliver accurate, reliable data.",
