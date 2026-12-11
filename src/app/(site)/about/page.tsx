@@ -33,21 +33,15 @@ export default async function AboutPage() {
           {/* Portrait + quick facts */}
           <div className="flex flex-col gap-6">
             <Reveal>
-              <div className="relative">
-                <div className="absolute -bottom-3 -left-3 h-full w-full border-brutal bg-brand-yellow" />
-                {site.avatarUrl ? (
-                  <Image
-                    src={site.avatarUrl}
-                    alt={site.fullName}
-                    width={480}
-                    height={480}
-                    className="border-brutal shadow-brutal relative aspect-square w-full object-cover"
-                  />
-                ) : (
-                  <div className="border-brutal shadow-brutal relative grid aspect-square w-full place-items-center bg-surface font-display text-6xl font-black">
-                    {site.fullName.charAt(0)}
-                  </div>
-                )}
+              <div className="relative isolate aspect-square">
+                <div className="absolute -bottom-3 -left-3 z-0 h-full w-full border-brutal bg-brand-yellow" />
+                <Image
+                  src={site.avatarUrl || "/caleb-portrait.jpg"}
+                  alt={site.fullName}
+                  fill
+                  sizes="(min-width: 1152px) 400px, (min-width: 768px) 36vw, 100vw"
+                  className={`z-10 border-brutal bg-surface object-cover shadow-brutal ${site.avatarUrl ? "object-center" : "object-left"}`}
+                />
               </div>
             </Reveal>
 
