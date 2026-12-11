@@ -70,7 +70,7 @@ export default async function HomePage() {
             <div className="relative isolate aspect-square">
               <div className="absolute -right-3 -top-3 z-0 h-full w-full border-brutal bg-accent" />
               <Image
-                src="/caleb-portrait.png"
+                src="/caleb-portrait.jpg"
                 alt={`${site.fullName} smiling outdoors in front of trees`}
                 fill
                 sizes="(min-width: 768px) 40vw, 320px"
