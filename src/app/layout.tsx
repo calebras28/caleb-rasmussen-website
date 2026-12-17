@@ -1,19 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { DM_Sans, Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { siteSettings } from "@/lib/data/site";
 
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-bricolage",
   display: "swap",
 });
 
@@ -28,10 +28,10 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteSettings.fullName} — ${siteSettings.tagline}`,
+    default: `${siteSettings.fullName} | Data, AI & Software Engineer`,
     template: `%s — ${siteSettings.fullName}`,
   },
-  description: siteSettings.bio,
+  description: "Caleb Rasmussen is an Applied Computational Mathematics student at BYU working across data, AI, and software engineering.",
   keywords: [
     siteSettings.fullName,
     "software engineer",
@@ -49,13 +49,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: `${siteSettings.fullName} — Portfolio`,
-    title: `${siteSettings.fullName} — ${siteSettings.tagline}`,
-    description: siteSettings.bio,
+    title: `${siteSettings.fullName} | Data, AI & Software Engineer`,
+    description: "Caleb Rasmussen is an Applied Computational Mathematics student at BYU working across data, AI, and software engineering.",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteSettings.fullName} — ${siteSettings.tagline}`,
-    description: siteSettings.bio,
+    title: `${siteSettings.fullName} | Data, AI & Software Engineer`,
+    description: "Caleb Rasmussen is an Applied Computational Mathematics student at BYU working across data, AI, and software engineering.",
   },
   robots: {
     index: true,
@@ -76,7 +76,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
+        className={`${dmSans.variable} ${bricolage.variable} ${jetbrainsMono.variable} antialiased`}
       >
         <ThemeProvider
           attribute="class"

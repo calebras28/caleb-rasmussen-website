@@ -1,201 +1,60 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Download, Sparkles } from "lucide-react";
-
+import Link from "next/link";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
 import { Marquee } from "@/components/portfolio/marquee";
-import { ProjectGrid } from "@/components/portfolio/project-grid";
-import { StatusBadge } from "@/components/portfolio/status-badge";
-import { TechnologyList } from "@/components/portfolio/technology-badge";
-
-import {
-  getSiteSettings,
-  getFeaturedProjects,
-  getNowItems,
-} from "@/lib/content";
+import { getSiteSettings } from "@/lib/content";
+import { getFeaturedProjects } from "@/lib/content";
 import { PersonJsonLd } from "@/components/seo/json-ld";
-import { highlights } from "@/lib/data/site";
 import { featuredSkills } from "@/lib/data/skills";
+import { aboutContent } from "@/lib/data/site";
+
+const tools = ["RSVPs", "budget", "tasks", "calendar", "vendor inbox"];
+const rowData = [
+  { n: "01", name: "Data Engineering", proof: "BYU OIT", copy: "I build and optimize ETL pipelines that keep core university systems moving accurate, reliable data.", chips: ["Python", "SQL", "ETL"] },
+  { n: "02", name: "AI & ML", proof: "Piper in Together", copy: "I brought an AI planning assistant into Together to make wedding planning more useful and personal.", chips: ["Claude API", "Machine Learning"] },
+  { n: "03", name: "Full-Stack", proof: "Together + Ma and Pa", copy: "I build complete products, from data and authentication through to the experience people use.", chips: ["Next.js", "React Native", "TypeScript", "Supabase"] },
+];
 
 export default async function HomePage() {
-  const [site, featured, now] = await Promise.all([
-    getSiteSettings(),
-    getFeaturedProjects(3),
-    getNowItems(),
-  ]);
-
-  const nowPreview = now.slice(0, 2);
-
-  return (
-    <>
-      <PersonJsonLd site={site} />
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b-[3px] border-border bg-dots">
-        <Container className="grid gap-10 py-16 md:grid-cols-[1.4fr_1fr] md:items-center md:py-24">
-          <div className="flex flex-col gap-6">
-            <span className="inline-flex w-fit items-center gap-2 border-brutal bg-brand-lime px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest text-ink shadow-brutal-sm">
-              <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-ink" />
-              Available for opportunities
-            </span>
-
-            <h1 className="font-display text-5xl font-black leading-[0.95] tracking-tight sm:text-6xl md:text-7xl">
-              I&apos;m{" "}
-              <span className="bg-accent px-2 text-accent-foreground">
-                {site.fullName.split(" ")[0]}
-              </span>
-            </h1>
-
-            <p className="max-w-xl text-lg text-muted">
-              {site.tagline}. {site.bio}
-            </p>
-
-            <div className="flex flex-wrap gap-3">
-              <Button href="/projects" variant="accent" size="lg">
-                View my work <ArrowRight className="h-5 w-5" />
-              </Button>
-              <Button href="/resume" variant="secondary" size="lg">
-                <Download className="h-5 w-5" /> Resume
-              </Button>
-              <Button href="/contact" variant="secondary" size="lg">
-                Contact me
-              </Button>
-            </div>
-          </div>
-
-          <Reveal className="relative mx-auto w-full max-w-xs md:max-w-none">
-            <div className="relative isolate aspect-square">
-              <div className="absolute -right-3 -top-3 z-0 h-full w-full border-brutal bg-accent" />
-              <Image
-                src="/caleb-portrait.jpg"
-                alt={`${site.fullName} smiling outdoors in front of trees`}
-                fill
-                sizes="(min-width: 768px) 40vw, 320px"
-                priority
-                className="z-10 border-brutal object-cover object-left shadow-brutal"
-              />
-            </div>
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* Skills marquee */}
-      <Marquee items={featuredSkills} />
-
-      {/* Highlights */}
-      <Container className="py-16 md:py-24">
-        <div className="grid gap-6 md:grid-cols-3">
-          {highlights.map((h, i) => (
-            <Reveal key={h.title} delay={i * 0.08}>
-              <Card className="h-full p-6">
-                <span className="font-mono text-sm font-bold text-accent">
-                  0{i + 1}
-                </span>
-                <h3 className="mt-2 font-display text-xl font-bold">{h.title}</h3>
-                <p className="mt-2 text-sm text-muted">{h.description}</p>
-              </Card>
-            </Reveal>
-          ))}
+  const [site, projects] = await Promise.all([getSiteSettings(), getFeaturedProjects(3)]);
+  const together = projects.find((p) => p.slug === "together-wedding-planner");
+  const maAndPa = projects.find((p) => p.slug === "ma-and-pa-app");
+  return <>
+    <PersonJsonLd site={site} />
+    <section className="hero-dots border-b-2 border-border">
+      <Container className="grid min-h-[640px] items-center gap-12 py-16 md:grid-cols-[1.35fr_.8fr] md:py-20">
+        <div>
+          <span className="tag mb-7 inline-flex bg-lime px-3 py-2">● &nbsp; Available for opportunities</span>
+          <h1 className="display-name">CALEB<br /><span>RASMUSSEN</span></h1>
+          <p className="mt-8 max-w-2xl text-xl leading-relaxed">{site.tagline}. {site.bio.split(" Building real ETL")[0]}</p>
+          <p className="mt-4 max-w-xl text-muted">I love applying what I learn, understanding new tech, and I&apos;m entrepreneurial minded.</p>
+          <div className="mt-8 flex flex-wrap gap-4"><a className="button button-blue" href="#work">See the work <ArrowDown size={18}/></a><Link className="button" href="/resume">Resume</Link></div>
         </div>
-      </Container>
-
-      {/* Featured projects */}
-      <section className="border-y-[3px] border-border bg-surface-alt py-16 md:py-24">
-        <Container>
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading
-              eyebrow="Selected work"
-              title="Featured projects"
-              description="A few things I've designed, built, and shipped end-to-end."
-            />
-            <Button href="/projects" variant="primary">
-              All projects <ArrowUpRight className="h-4 w-4" />
-            </Button>
-          </div>
-          <ProjectGrid projects={featured} />
-        </Container>
-      </section>
-
-      {/* Now teaser */}
-      <Container className="py-16 md:py-24">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading
-            eyebrow="Currently"
-            title="What I'm working on"
-            description="I like to keep learning and building in public."
-          />
-          <Button href="/now" variant="secondary">
-            See everything <ArrowUpRight className="h-4 w-4" />
-          </Button>
-        </div>
-        <div className="grid gap-6 md:grid-cols-2">
-          {nowPreview.map((item, i) => (
-            <Reveal key={item.title} delay={i * 0.08}>
-              <Card className="flex h-full flex-col gap-4 p-6">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-display text-lg font-bold">{item.title}</h3>
-                  <StatusBadge status={item.status} />
-                </div>
-                <p className="text-sm text-muted">{item.description}</p>
-                <TechnologyList items={item.technologies} max={4} className="mt-auto" />
-              </Card>
-            </Reveal>
-          ))}
-        </div>
-      </Container>
-
-      {/* Mission teaser */}
-      <section className="border-y-[3px] border-border bg-ink py-16 text-paper dark:bg-surface-alt dark:text-foreground md:py-24">
-        <Container className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-2xl">
-            <Badge color="yellow" className="mb-3">
-              <Sparkles className="h-3 w-3" /> Beyond code
-            </Badge>
-            <h2 className="font-display text-3xl font-black sm:text-4xl">
-              Learn about my mission experience
-            </h2>
-            <p className="mt-3 text-paper/80 dark:text-muted">
-              Before I wrote software full-time, I spent a formative period
-              serving others in a new place and culture. It taught me discipline,
-              empathy, and how to keep going when things get hard.
-            </p>
-          </div>
-          <Button href="/mission" variant="accent" size="lg">
-            Read the story <ArrowRight className="h-5 w-5" />
-          </Button>
-        </Container>
-      </section>
-
-      {/* Contact CTA */}
-      <Container className="py-16 md:py-24">
-        <Reveal>
-          <Card className="relative overflow-hidden bg-accent p-8 text-accent-foreground md:p-14">
-            <div className="relative z-10 flex flex-col items-start gap-5">
-              <h2 className="max-w-2xl font-display text-3xl font-black sm:text-5xl">
-                Let&apos;s build something together.
-              </h2>
-              <p className="max-w-xl text-lg opacity-90">
-                I&apos;m open to full-time roles, internships, and interesting
-                collaborations. My inbox is always open.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <Button href="/contact" variant="primary" size="lg">
-                  Get in touch <ArrowRight className="h-5 w-5" />
-                </Button>
-                {site.githubUrl ? (
-                  <Button href={site.githubUrl} variant="secondary" size="lg">
-                    View GitHub
-                  </Button>
-                ) : null}
-              </div>
-            </div>
-          </Card>
+        <Reveal className="relative mx-auto w-full max-w-[360px]">
+          <div className="portrait-frame"><Image src="/caleb-portrait.png" alt={`${site.fullName} smiling outdoors`} fill priority sizes="(min-width: 768px) 360px, 85vw" className="object-cover object-[center_25%]" /></div>
         </Reveal>
       </Container>
-    </>
-  );
+    </section>
+    <Marquee items={featuredSkills} />
+    <Container className="py-16 md:py-20"><Reveal><div className="facts-grid">
+      <Fact figure="3" text="person hackathon team I led to ship Together" />
+      <Fact figure="5" text={`planning tools in one plan: ${tools.join(", ")}`} />
+      <Fact figure="Live" text="at togetherwed.com" />
+    </div></Reveal></Container>
+    <section id="work" className="scroll-mt-20 py-12 md:py-16"><Container>
+      <Heading eyebrow="Selected work" title="Built, shipped, in use." />
+      {together && <Reveal><article className="project-feature mt-10"><div className="project-visual"><div className="browser-bar"><i/> <i/> <i/> <span>togetherwed.com</span></div><div className="browser-shot"><Image src="/projects/together-wedding-planner.png" alt="Together wedding planner website" fill sizes="(min-width: 900px) 45vw, 90vw" className="object-cover object-top"/></div></div><div className="project-copy"><div className="flex flex-wrap gap-2"><Tag>Deployed</Tag><Tag>Full stack</Tag><Tag>Hackathon team lead</Tag></div><h3>{together.title}</h3><p>{together.problem} {together.solution}</p><ul>{together.features.map((f)=><li key={f}>{f}</li>)}</ul><Chips items={together.technologies}/><div className="mt-6 flex flex-wrap gap-3"><a className="button button-blue" href={together.liveUrl ?? "https://togetherwed.com"} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={16}/></a><Link className="button" href={`/projects/${together.slug}`}>Case study</Link></div></div></article></Reveal>}
+      {maAndPa && <Reveal><article className="project-feature project-reverse mt-10"><div className="project-copy"><div className="flex flex-wrap gap-2"><Tag>In development</Tag><Tag>Mobile</Tag></div><h3>Ma and Pa App</h3><p>{maAndPa.problem} {maAndPa.solution}</p><ul>{maAndPa.features.slice(0,3).map((f)=><li key={f}>{f}</li>)}</ul><Chips items={maAndPa.technologies}/><div className="mt-6"><Link className="button" href={`/projects/${maAndPa.slug}`}>Case study <ArrowUpRight size={16}/></Link></div></div><div className="ma-cover"><div className="awning"/><div><strong>Ma <em>&amp;</em> Pa</strong><p>Helping local businesses stand out.</p></div><span className="cover-sticker">iOS · coming soon</span></div></article></Reveal>}
+      <div className="mt-8 text-right"><Link className="button" href="/projects">All projects <ArrowRight size={16}/></Link></div>
+    </Container></section>
+    <section id="what-i-do" className="scroll-mt-20 py-16"><Container><Heading eyebrow="What I do" title="A few ways I make things work."/><div className="mt-8 border-t-2 border-border">{rowData.map(r=><Reveal key={r.n}><article className="skill-row"><b>{r.n}</b><h3>{r.name}</h3><div><span className="tag">Proof: {r.proof}</span><p>{r.copy}</p><Chips items={r.chips}/></div></article></Reveal>)}</div></Container></section>
+    <section id="about" className="scroll-mt-20 py-16"><Container className="grid gap-8 md:grid-cols-[1.4fr_.8fr]"><div><Heading eyebrow="About" title="Good software starts with people."/><p className="mt-6 max-w-2xl leading-relaxed">{aboutContent.intro}</p><Chips items={["Spanish", "AI in Business Club", "AI Association", "Sports analytics"]}/></div><aside className="mission-card"><span className="tag">Beyond code</span><h3>Learn about my mission experience</h3><p>Before I wrote software full-time, I spent a formative period serving others in a new place and culture. It taught me discipline, empathy, and how to keep going when things get hard.</p><Link className="button" href="/mission">Read the story <ArrowRight size={16}/></Link></aside></Container></section>
+    <section className="contact-band"><Container className="flex flex-col items-start gap-8 py-16 md:flex-row md:items-end md:justify-between md:py-24"><h2>LET&apos;S BUILD SOMETHING<br/><span>TOGETHER.</span></h2><div className="flex gap-3"><Link className="button" href="/contact">Email me</Link><a className="button" href={site.linkedinUrl ?? "#"} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={16}/></a></div></Container></section>
+  </>;
 }
-
+function Fact({figure,text}:{figure:string;text:string}){return <div className="fact"><strong>{figure}</strong><p>{text}</p></div>}
+function Heading({eyebrow,title}:{eyebrow:string;title:string}){return <div><p className="eyebrow">{eyebrow}</p><h2 className="section-title">{title}</h2></div>}
+function Tag({children}:{children:React.ReactNode}){return <span className="tag">{children}</span>}
+function Chips({items}:{items:string[]}){return <div className="mt-4 flex flex-wrap gap-2">{items.map(x=><span className="chip" key={x}>{x}</span>)}</div>}

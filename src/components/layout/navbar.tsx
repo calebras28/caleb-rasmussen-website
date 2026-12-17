@@ -50,9 +50,9 @@ export function Navbar() {
           className="group flex items-center gap-2 font-display text-lg font-extrabold"
         >
           <span className="grid h-9 w-9 place-items-center border-brutal bg-accent text-accent-foreground shadow-brutal-sm transition-transform group-hover:-translate-y-0.5">
-            {"</>"}
+            CR
           </span>
-          <span className="hidden sm:inline">Portfolio</span>
+          <span>Caleb Rasmussen</span>
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
