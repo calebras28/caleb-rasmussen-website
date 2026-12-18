@@ -33,7 +33,7 @@ export default async function HomePage() {
           <div className="mt-8 flex flex-wrap gap-4"><a className="button button-blue" href="#work">See the work <ArrowDown size={18}/></a><Link className="button" href="/resume">Resume</Link></div>
         </div>
         <Reveal className="relative mx-auto w-full max-w-[360px]">
-          <div className="portrait-frame"><Image src="/caleb-portrait.jpg" alt={`${site.fullName} smiling outdoors`} fill priority sizes="(min-width: 768px) 360px, 85vw" className="object-cover object-[center_25%]" /></div>
+          <div className="portrait-frame"><Image src="/caleb-portrait.jpg" alt={`${site.fullName} smiling outdoors`} fill priority sizes="(min-width: 768px) 360px, 85vw" className="object-cover object-[8%_25%]" /></div>
         </Reveal>
       </Container>
     </section>
