@@ -65,9 +65,9 @@ export const education: Education[] = [
       "Emphasis in computer science. Expected graduation December 2028.",
     highlights: [
       "GPA: 3.89",
-      "Academic Scholarship: half-tuition four-year scholarship",
+      "Academic scholarship: four-year, half-tuition",
       "Organizations: AI in Business Club, AI Association",
-      "Relevant coursework: Linear Algebra, Multivariable Calculus, Differential Equations, Statistics, Mathematical Programming (Python), Computational Linear Algebra",
+      "Coursework: Data Structures (C++), Statistics, Computational Linear Algebra, Mathematical Programming (Python)",
     ],
   },
 ];
@@ -75,11 +75,11 @@ export const education: Education[] = [
 /** Leadership, volunteering, and activities for the resume page. */
 export const activities = [
   {
-    title: "Full-Time Church Representative",
+    title: "Full-Time Volunteer Representative",
     organization: "The Church of Jesus Christ of Latter-day Saints",
     period: "2023 — 2025",
     description:
-      "Served in Iquitos, Peru. Achieved fluency in Spanish, led and trained groups of 30+ volunteers, and served the community through service projects and free English classes.",
+      "Served in Iquitos, Peru. Led and trained groups of 30+ volunteers, setting goals and coaching them through problems. Became fluent in Spanish by speaking with 20+ new people a day for two years.",
   },
   {
     title: "Academic Scholarship",
