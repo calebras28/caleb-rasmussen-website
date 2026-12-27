@@ -12,7 +12,7 @@ export const skills: ResumeSkill[] = [
 
   { category: "Data & ML", name: "Pandas", level: 5 },
   { category: "Data & ML", name: "NumPy", level: 4 },
-  { category: "Data & ML", name: "XGBoost", level: 4 },
+  { category: "Data & ML", name: "XGBoost", level: 2 },
   { category: "Data & ML", name: "Machine Learning", level: 4 },
 
   { category: "Frontend", name: "React", level: 4 },

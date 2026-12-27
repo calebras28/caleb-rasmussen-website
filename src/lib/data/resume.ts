@@ -12,9 +12,11 @@ export const experiences: Experience[] = [
     description:
       "Build and maintain ETL data pipelines across the university's core systems.",
     highlights: [
-      "Developed and maintained 100+ ETL data pipelines across 10+ university systems (Finance, Admissions, Canvas, etc.), extracting, transforming, and loading data to ensure accurate, reliable delivery.",
-      "Optimized SQL queries and transformation logic within ETL flows to improve processing efficiency and reduce runtime, streamlining integration across source and target systems.",
-      "Diagnosed and resolved data quality issues (nulls, duplicates, mismatched keys) across incoming feeds, building validation checks that eliminated downstream errors.",
+      "Keep 100+ production ETL pipelines running across 10+ university systems, including Finance, Admissions and Canvas, serving students, faculty, staff and parents.",
+      "Built 10+ new ETL pipelines in Informatica and SQL, and write the documentation that keeps them maintainable.",
+      "Cut runtime by about 50% on several existing pipelines by rewriting SQL queries and transformation logic.",
+      "Created validation checks that catch nulls, duplicates and mismatched keys before bad data reaches downstream systems.",
+      "Moved data from Workday to AssetWorks, working directly with the AssetWorks team that maintains facilities data.",
     ],
   },
   {
@@ -27,26 +29,24 @@ export const experiences: Experience[] = [
     description:
       "Built real-time sports analytics infrastructure for Ultimate Frisbee data.",
     highlights: [
-      "Collaborated with a team to develop infrastructure supporting real-time sports analytics.",
-      "Built a real-time pipeline ingesting 120,000+ plays per hour using Python, Supabase, and Render.",
-      "Integrated sports data APIs to automate collection, processing, and storage of game data for analytics and modeling.",
-      "Integrated machine learning models to estimate completion probability, field value, and win probability for every throw.",
-      "Automated computation of 10+ advanced metrics per play via a deployed polling worker updating data every 3 seconds.",
-      "Structured a PostgreSQL database with multiple relational tables to support large-scale analytics queries.",
+      "Built a real-time Python pipeline on sports data APIs, load-tested with historical data at 120,000+ plays per hour.",
+      "Deployed a polling worker that recalculates 10+ advanced metrics every 3 seconds, keeping live game stats current.",
+      "Connected machine learning models to the live pipeline to estimate completion and win probability on every throw.",
+      "Designed the relational PostgreSQL data model behind the platform's live analytics.",
     ],
   },
   {
-    role: "Youth Camp Director",
-    company: "Self Run",
+    role: "Founder and Director",
+    company: "Camp Caleb",
     location: "Moorpark, CA",
     startDate: "2019-09-01",
     endDate: "2023-08-31",
     current: false,
     description:
-      "Ran a youth camp, managing operations, finances, and diverse groups of children.",
+      "Founded and ran a youth camp business for four years.",
     highlights: [
-      "Navigated high-pressure situations and resolved conflicts while balancing the needs and interests of diverse groups of children.",
-      "Handled budgeting, payment collection, expense tracking, and overall financial organization.",
+      "Founded a youth camp business and grew it every year, reaching 20+ campers with a staff of 2.",
+      "Kept the business profitable by managing pricing, budgeting, expenses and client relationships.",
     ],
   },
 ];
@@ -56,15 +56,15 @@ export const education: Education[] = [
   {
     school: "Brigham Young University",
     degree: "B.S. Applied Computational Mathematics",
-    field: "AI and Machine Learning",
+    field: "Computer Science emphasis",
     location: "Provo, UT",
     startDate: "2025-09-01",
-    endDate: "2028-04-30",
+    endDate: "2028-12-31",
     current: true,
     description:
-      "Emphasis in AI and machine learning. Expected graduation April 2028.",
+      "Emphasis in computer science. Expected graduation December 2028.",
     highlights: [
-      "GPA: 4.00",
+      "GPA: 3.89",
       "Academic Scholarship: half-tuition four-year scholarship",
       "Organizations: AI in Business Club, AI Association",
       "Relevant coursework: Linear Algebra, Multivariable Calculus, Differential Equations, Statistics, Mathematical Programming (Python), Computational Linear Algebra",
@@ -86,7 +86,7 @@ export const activities = [
     organization: "Brigham Young University",
     period: "2025 — 2028",
     description:
-      "Awarded a half-tuition, four-year academic scholarship while maintaining a 4.00 GPA.",
+      "Awarded a half-tuition, four-year academic scholarship while maintaining a 3.89 GPA.",
   },
   {
     title: "AI in Business Club & AI Association",

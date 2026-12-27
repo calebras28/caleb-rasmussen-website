@@ -5,10 +5,10 @@ export const nowItems: NowItem[] = [
   {
     title: "Ma and Pa App",
     description:
-      "Building a full-stack iOS app that helps local businesses stand out against large corporations, with React Native, Expo, and Supabase.",
+      "Building a mobile app that helps local businesses stand out against large corporations, with React Native and Expo. Currently a front-end prototype.",
     status: "IN_DEVELOPMENT",
     progress: 60,
-    technologies: ["TypeScript", "React Native", "Expo", "Supabase"],
+    technologies: ["TypeScript", "React Native", "Expo"],
     goals: "Ship a polished MVP and get it into the hands of local businesses.",
     updatedAt: "2026-08-01",
   },
@@ -25,7 +25,7 @@ export const nowItems: NowItem[] = [
   {
     title: "Applied Computational Mathematics @ BYU",
     description:
-      "Studying applied math with an emphasis in AI and machine learning — deepening my foundations in linear algebra, statistics, and ML.",
+      "Studying applied math with an emphasis in computer science, building on linear algebra, statistics, and data structures.",
     status: "IN_DEVELOPMENT",
     progress: 30,
     technologies: ["Python", "Machine Learning", "Statistics"],

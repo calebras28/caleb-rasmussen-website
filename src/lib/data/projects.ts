@@ -9,23 +9,23 @@ export const projects: Project[] = [
     slug: "ma-and-pa-app",
     title: "Ma and Pa App",
     summary:
-      "A full-stack iOS app that helps local businesses stand out in a market dominated by large corporations.",
+      "A mobile app, now a working front-end prototype, that helps local businesses stand out in a market dominated by large corporations.",
     description:
-      "Ma and Pa is a full-stack iOS application built to give small, local (\"mom and pop\") businesses a place to be discovered in a market crowded by huge corporations. It focuses on a clean mobile experience backed by a real database and authentication.",
+      "Ma and Pa is a mobile app in development that gives small, local (\"mom and pop\") businesses a place to be discovered in a market crowded by huge corporations. Today it is a front-end prototype with sample data; a real database and sign-in come next.",
     problem:
       "Local businesses struggle to get visibility next to big-budget national brands, and existing platforms aren't built to highlight what makes them special.",
     solution:
       "A mobile-first app that surfaces local businesses to nearby users, giving small shops a simple way to build a presence and reach customers.",
     features: [
-      "Native iOS experience built with React Native and Expo",
+      "Mobile app built with React Native and Expo",
       "Business profiles for local shops",
-      "Supabase-backed data and authentication",
+      "Owner stories, search, a map, and recommendations",
       "Mobile-first, responsive UI",
     ],
     architecture:
-      "React Native (Expo) client with a Supabase backend (PostgreSQL, auth, and storage), written end-to-end in TypeScript.",
+      "React Native (Expo) front end written in TypeScript, with sample data stored in the app. No backend yet.",
     whatILearned:
-      "Building for mobile end-to-end — from data modeling in Supabase to native UI patterns and app distribution with Expo.",
+      "Building a mobile front end with React Native and Expo, from navigation and screens to saving data on the device.",
     challenges: null,
     futureImprovements: null,
     category: "MOBILE",
@@ -36,7 +36,7 @@ export const projects: Project[] = [
     featured: true,
     order: 1,
     date: "2026-05-01",
-    technologies: ["TypeScript", "React Native", "Expo", "Supabase"],
+    technologies: ["TypeScript", "React Native", "Expo"],
     images: [],
   },
   {

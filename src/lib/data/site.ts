@@ -51,7 +51,7 @@ export const highlights = [
 /** About page narrative content. */
 export const aboutContent = {
   intro:
-    "Currently studying Applied Computational Mathematics with an emphasis in AI and machine learning at BYU. At the intersection of data, AI, and software engineering, I love to see how these areas can be combined to solve complex problems and create meaningful business value.",
+    "Currently studying Applied Computational Mathematics with an emphasis in computer science at BYU. At the intersection of data, AI, and software engineering, I love to see how these areas can be combined to solve complex problems and create meaningful business value.",
   background:
     "Through my experience in data engineering and data science, I've worked on building and optimizing ETL data pipelines, integrating APIs and machine learning models, and developing software to solve real world problems. I've also built full stack applications that I'm passionate about, using technologies like Python, SQL, TypeScript, React, and Supabase.",
   goals:

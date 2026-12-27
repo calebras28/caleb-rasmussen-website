@@ -14,7 +14,7 @@ const tools = ["RSVPs", "budget", "tasks", "calendar", "vendor inbox"];
 const rowData = [
   { n: "01", name: "Data Engineering", proof: "BYU OIT", copy: "I build and optimize ETL pipelines that keep core university systems moving accurate, reliable data.", chips: ["Python", "SQL", "ETL"] },
   { n: "02", name: "AI & ML", proof: "Piper in Together", copy: "I brought an AI planning assistant into Together to make wedding planning more useful and personal.", chips: ["Claude API", "Machine Learning"] },
-  { n: "03", name: "Full-Stack", proof: "Together + Ma and Pa", copy: "I build complete products, from data and authentication through to the experience people use.", chips: ["Next.js", "React Native", "TypeScript", "Supabase"] },
+  { n: "03", name: "Full-Stack", proof: "Together Wedding Planner", copy: "I build complete products, from data and authentication through to the experience people use.", chips: ["Next.js", "React", "TypeScript", "Supabase"] },
 ];
 
 export default async function HomePage() {
