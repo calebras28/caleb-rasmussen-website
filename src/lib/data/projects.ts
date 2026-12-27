@@ -73,4 +73,37 @@ export const projects: Project[] = [
     technologies: ["React", "Next.js", "TypeScript", "Supabase", "Claude API", "Vercel"],
     images: [],
   },
+  {
+    slug: "internship-job-pipeline",
+    title: "Internship Job Pipeline",
+    summary:
+      "A Python pipeline that has collected 20,000+ job postings from 3,400+ companies and ranks matches with an LLM.",
+    description:
+      "An automated pipeline that gathers internship postings from public listings and job-board APIs, stores them in one database, and uses an LLM to rank how well each one fits. It runs every day and reports new matches on a dashboard.",
+    problem:
+      "Internship postings are spread across thousands of company job boards, so finding the few that fit means checking the same sites over and over.",
+    solution:
+      "One daily run collects the postings, merges duplicates, filters by role and location, and ranks what is left, so the best matches are in one place each morning.",
+    features: [
+      "Collects postings from public listings and the Greenhouse, Lever, and Ashby job boards",
+      "Merges duplicate postings from different sources",
+      "Ranks each match with an LLM and a one-line reason",
+      "Reports new matches on a daily dashboard",
+    ],
+    architecture:
+      "Python with SQLite for storage, Playwright for reading postings that need a browser, and Claude for ranking. A scheduled job runs it every morning.",
+    whatILearned: null,
+    challenges: null,
+    futureImprovements: null,
+    category: "AI",
+    status: "DEPLOYED",
+    githubUrl: null,
+    liveUrl: null,
+    coverImage: null,
+    featured: false,
+    order: 3,
+    date: "2026-12-18",
+    technologies: ["Python", "SQLite", "Playwright", "Claude"],
+    images: [],
+  },
 ];
